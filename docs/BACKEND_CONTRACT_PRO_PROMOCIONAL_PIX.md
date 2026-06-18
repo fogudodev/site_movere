@@ -1,6 +1,6 @@
 # MOVERE Site - Contrato backend para PRO Promocional Pix
 
-Este repositório contém apenas o site público `movere.app`. O site não ativa acesso, não confirma pagamento, não cria lógica do painel profissional e não implementa backend Supabase.
+Este repositório contém apenas o site público `movere.pro`. O site não ativa acesso, não confirma pagamento, não cria lógica do painel profissional e não implementa backend Supabase.
 
 ## Fluxo público
 
@@ -12,6 +12,12 @@ Este repositório contém apenas o site público `movere.app`. O site não ativa
 - Ativação de acesso: somente após confirmação do webhook no backend
 
 Não há período gratuito neste fluxo. O site não deve redirecionar para ativação, simular sucesso, marcar assinatura ativa ou liberar painel após a criação da cobrança.
+
+## Oferta privada de retenção
+
+`PRO Loyalty` não é uma oferta pública do site e não deve aparecer na landing page, nos cards de planos, CTAs, modal de cadastro, rodapé ou comparativos públicos. Essa oferta é privada, pertence a fluxos futuros de retenção do backend e só deve ser comunicada por notificações controladas perto do fim do mês inicial do PRO Promocional.
+
+O site público deve continuar limitado aos planos públicos e à criação da cobrança Pix pendente do `PRO Promocional`. Criação de cobrança não é confirmação de pagamento; a ativação do acesso é exclusiva do backend após webhook confiável de pagamento.
 
 ## Variáveis de ambiente
 

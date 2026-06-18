@@ -236,7 +236,7 @@ function LightHeroMockup() {
     {
       title: "Progresso",
       subtitle: "Evolução ativa",
-      stat: "86%",
+      stat: "Visível",
       tilt: "lg:z-20 lg:scale-110",
       bars: [48, 70, 92],
     },
@@ -385,8 +385,8 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
                 <div className="space-y-3 p-4">
                   <div className="rounded-xl border border-[#e2ebf2] p-3">
                     <div className="mb-3 flex justify-between text-[11px]">
-                      <span>Retenção</span>
-                      <span className="font-semibold">89%</span>
+                      <span>Retenção ativa</span>
+                      <span className="font-semibold">Em dia</span>
                     </div>
                     <div className="grid h-20 grid-cols-3 items-end gap-3">
                       {[45, 70, 92].map((height, index) => (
@@ -398,7 +398,7 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
                       ))}
                     </div>
                   </div>
-                  {["Treino enviado", "Pagamento ok", "Feedback pendente"].map((item) => (
+                  {["Treino enviado", "Pagamento registrado", "Feedback pendente"].map((item) => (
                     <div key={item} className="flex items-center justify-between rounded-lg bg-[#f4f8fc] px-3 py-2 text-[10px] text-[#4b5574]">
                       <span>{item}</span>
                       <Check className="h-3 w-3 text-[#064d74]" />
@@ -502,8 +502,8 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
                   <Check className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold">Plano ativo</p>
-                  <p className="text-[10px] font-normal text-[#5c6b84]">Aluno renovado</p>
+                  <p className="text-xs font-semibold">Aluno acompanhado</p>
+                  <p className="text-[10px] font-normal text-[#5c6b84]">Rotina organizada</p>
                 </div>
               </div>
             </div>
@@ -566,13 +566,13 @@ function AboutSection() {
 
             <motion.div variants={reveal} className="mt-9 grid gap-4 sm:grid-cols-3">
               {[
-                ["168K+", "treinos acompanhados"],
-                ["86%", "metas em dia"],
-                ["42%", "mais retenção"],
-              ].map(([value, label]) => (
-                <div key={value} className="rounded-xl bg-white p-5 text-center shadow-[0_16px_36px_rgba(45,76,112,0.08)]">
-                  <p className="text-2xl font-semibold text-[#064d74]">{value}</p>
-                  <p className="mt-2 text-xs font-normal leading-5 text-[#5c6b84]">{label}</p>
+                ["Treinos organizados", "Entregas centralizadas para a rotina da consultoria."],
+                ["Evolução visível", "Acompanhamento mais claro para cada aluno."],
+                ["Retenção com processo", "Sinais e fluxos para manter o relacionamento ativo."],
+              ].map(([title, text]) => (
+                <div key={title} className="rounded-xl bg-white p-5 text-center shadow-[0_16px_36px_rgba(45,76,112,0.08)]">
+                  <p className="text-lg font-semibold leading-tight text-[#064d74]">{title}</p>
+                  <p className="mt-2 text-xs font-normal leading-5 text-[#5c6b84]">{text}</p>
                 </div>
               ))}
             </motion.div>
@@ -603,14 +603,14 @@ function AboutSection() {
 
             <div className="absolute right-0 top-28 w-[250px] rounded-2xl bg-[#03334e] p-5 text-white shadow-[0_22px_55px_rgba(6,77,116,0.22)]">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold">Retenção</p>
+                <p className="text-sm font-semibold">Retenção ativa</p>
                 <Trophy className="h-5 w-5 text-[#53b1e9]" />
               </div>
-              <p className="mt-5 text-4xl font-semibold">89%</p>
+              <p className="mt-5 text-2xl font-semibold leading-tight">Relacionamento em dia</p>
               <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/16">
-                <div className="h-full w-[89%] rounded-full bg-[#53b1e9]" />
+                <div className="h-full w-3/4 rounded-full bg-[#53b1e9]" />
               </div>
-              <p className="mt-4 text-xs font-normal leading-5 text-white/70">Alunos com treinos, feedbacks e pagamentos em dia.</p>
+              <p className="mt-4 text-xs font-normal leading-5 text-white/70">Acompanhamento contínuo de treinos, feedbacks e pagamentos.</p>
             </div>
 
             <div className="absolute bottom-8 left-8 right-8 rounded-2xl bg-white p-5 shadow-[0_18px_45px_rgba(45,76,112,0.14)]">
@@ -942,12 +942,12 @@ function PlansSection({ onOpenPromotional }: { onOpenPromotional: () => void }) 
                 Anual
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${annual ? "bg-white/20 text-white" : "bg-[#d6e6f2] text-[#064d74]"
                   }`}>
-                  -1 mês
+                  1 mês grátis
                 </span>
               </button>
             </div>
             <p className="text-sm font-normal text-[#5c6b84]">
-              Plano anual com 1 mês de economia em relação ao pagamento mensal.
+              Plano anual inclui 1 mês grátis em relação ao pagamento mensal.
             </p>
           </div>
         </motion.div>
@@ -1185,6 +1185,7 @@ export default function App() {
       <Hero onOpenPromotional={openPromotionalSignup} />
       <ServicesSection onOpenPromotional={openPromotionalSignup} />
       <AboutSection />
+      <BrandingSection />
       <FeaturesSection />
       <PlansSection onOpenPromotional={openPromotionalSignup} />
       <Footer onOpenPromotional={openPromotionalSignup} />
@@ -1200,4 +1201,3 @@ export default function App() {
     </main>
   );
 }
-
