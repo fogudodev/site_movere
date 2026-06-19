@@ -1,30 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  AlertCircle,
-  ArrowRight,
-  Building,
-  Check,
-  ChevronLeft,
-  Clock,
-  Copy,
-  Eye,
-  EyeOff,
-  Loader2,
-  Lock,
-  Mail,
-  MapPin,
-  Phone,
-  QrCode,
-  RefreshCw,
-  Search,
-  ShieldCheck,
-  User,
-  X,
-} from "lucide-react";
 import { motion } from "framer-motion";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { lookupBrazilianPostalCode, searchMapboxAddresses } from "../services/addressLookup";
 import { getProfessionalAppUrl, submitProPromotionalSignup } from "../services/proPromotionalSignup";
+import { HugeIcon } from "./HugeIcon";
 import type {
   AddressSuggestion,
   ProPromotionalSignupPayload,
@@ -635,7 +614,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
           aria-label="Fechar cadastro PRO Promocional"
           className="absolute right-5 top-5 z-50 rounded-full p-2 text-[#5c6b84] transition-colors hover:bg-[#f0f6fa] hover:text-[#102a43]"
         >
-          <X className="h-6 w-6" />
+          <HugeIcon name="cancel-01" className="text-2xl" />
         </button>
 
         <div className="border-b border-[#f0f5fa] px-6 pb-6 pt-9 sm:px-8">
@@ -688,7 +667,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="pro-promotional-full-name" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">Nome completo *</label>
                 <div className="relative">
-                  <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="user" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     ref={initialFocusRef}
                     id="pro-promotional-full-name"
@@ -707,7 +686,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="pro-promotional-email" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">E-mail *</label>
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="mail-01" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     id="pro-promotional-email"
                     type="email"
@@ -725,7 +704,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="pro-promotional-whatsapp" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">WhatsApp *</label>
                 <div className="relative">
-                  <Phone className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="call-02" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     id="pro-promotional-whatsapp"
                     type="tel"
@@ -743,7 +722,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="pro-promotional-password" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">Senha *</label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="lock" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     id="pro-promotional-password"
                     type={showPassword ? "text" : "password"}
@@ -760,7 +739,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                     className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-[#8fa7bb] hover:bg-[#eef5fa] hover:text-[#064d74]"
                     aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    <HugeIcon name={showPassword ? "view-off" : "view"} className="text-base" />
                   </button>
                 </div>
                 {errors.password && <p id="pro-promotional-password-error" role="alert" className="text-xs font-semibold text-red-500">{errors.password}</p>}
@@ -769,7 +748,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="pro-promotional-confirm-password" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">Confirmar senha *</label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="lock" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     id="pro-promotional-confirm-password"
                     type={showConfirmPassword ? "text" : "password"}
@@ -786,7 +765,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                     className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-[#8fa7bb] hover:bg-[#eef5fa] hover:text-[#064d74]"
                     aria-label={showConfirmPassword ? "Ocultar confirmação de senha" : "Mostrar confirmação de senha"}
                   >
-                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    <HugeIcon name={showConfirmPassword ? "view-off" : "view"} className="text-base" />
                   </button>
                 </div>
                 {errors.confirmPassword && <p id="pro-promotional-confirm-password-error" role="alert" className="text-xs font-semibold text-red-500">{errors.confirmPassword}</p>}
@@ -811,7 +790,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                 onClick={goToNextStep}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#064d74] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(6,77,116,0.2)] transition-all hover:bg-[#03334e]"
               >
-                Continuar <ArrowRight className="h-4 w-4" />
+                Continuar <HugeIcon name="arrow-right-02" className="text-base" />
               </button>
             </div>
           </div>
@@ -828,7 +807,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="pro-promotional-consultancy-name" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">Nome da consultoria *</label>
                 <div className="relative">
-                  <Building className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="building-03" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     id="pro-promotional-consultancy-name"
                     type="text"
@@ -906,14 +885,14 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d6e6f2] px-6 py-3.5 text-sm font-semibold text-[#5c6b84] transition-all hover:bg-[#f8fafc]"
               >
-                <ChevronLeft className="h-4 w-4" /> Voltar
+                <HugeIcon name="arrow-left-02" className="text-base" /> Voltar
               </button>
               <button
                 type="button"
                 onClick={goToNextStep}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#064d74] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(6,77,116,0.2)] transition-all hover:bg-[#03334e]"
               >
-                Continuar <ArrowRight className="h-4 w-4" />
+                Continuar <HugeIcon name="arrow-right-02" className="text-base" />
               </button>
             </div>
           </div>
@@ -930,7 +909,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="relative flex flex-col gap-1.5 md:col-span-6">
                 <label htmlFor="pro-promotional-address-search" className="text-xs font-bold uppercase tracking-wider text-[#5c6b84]">Buscar endereço</label>
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8fa7bb]" />
+                  <HugeIcon name="search-01" className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8fa7bb]" />
                   <input
                     id="pro-promotional-address-search"
                     type="text"
@@ -939,7 +918,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                     placeholder="Digite rua, bairro, cidade ou CEP"
                     className={`${iconFieldClass()} pr-12`}
                   />
-                  {isSearchingAddress && <Loader2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 animate-spin text-[#064d74]" />}
+                  {isSearchingAddress && <HugeIcon name="loading-03" className="absolute right-4 top-1/2 -translate-y-1/2 animate-spin text-xl text-[#064d74]" />}
                 </div>
                 {suggestions.length > 0 && (
                   <div role="listbox" aria-label="Sugestões de endereço" className="absolute left-0 right-0 top-full z-20 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-[#d6e6f2] bg-white shadow-[0_18px_45px_rgba(45,76,112,0.16)]">
@@ -951,7 +930,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                         onClick={() => applyAddressSuggestion(suggestion)}
                         className="flex w-full items-start gap-3 border-b border-[#f0f5fa] px-4 py-3 text-left text-sm text-[#102a43] transition-colors last:border-b-0 hover:bg-[#f8fafc]"
                       >
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#064d74]" />
+                        <HugeIcon name="location-01" className="mt-0.5 text-base text-[#064d74]" />
                         <span>{suggestion.label}</span>
                       </button>
                     ))}
@@ -985,7 +964,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                     className="grid h-[46px] w-[52px] shrink-0 place-items-center rounded-xl bg-[#e8f2fa] text-[#064d74] transition-colors hover:bg-[#d6e6f2] disabled:opacity-60"
                     aria-label="Buscar CEP"
                   >
-                    {isLookingUpPostalCode ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+                    <HugeIcon name={isLookingUpPostalCode ? "loading-03" : "search-01"} className={`text-base ${isLookingUpPostalCode ? "animate-spin" : ""}`} />
                   </button>
                 </div>
                 {errors.postalCode && <p id="pro-promotional-postal-code-error" role="alert" className="text-xs font-semibold text-red-500">{errors.postalCode}</p>}
@@ -1122,14 +1101,14 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d6e6f2] px-6 py-3.5 text-sm font-semibold text-[#5c6b84] transition-all hover:bg-[#f8fafc]"
               >
-                <ChevronLeft className="h-4 w-4" /> Voltar
+                <HugeIcon name="arrow-left-02" className="text-base" /> Voltar
               </button>
               <button
                 type="button"
                 onClick={goToNextStep}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#064d74] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(6,77,116,0.2)] transition-all hover:bg-[#03334e]"
               >
-                Continuar <ArrowRight className="h-4 w-4" />
+                Continuar <HugeIcon name="arrow-right-02" className="text-base" />
               </button>
             </div>
           </div>
@@ -1150,7 +1129,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                   30 dias de acesso PRO após confirmação do pagamento.
                 </p>
                 <div className="mt-4 flex items-start gap-3 rounded-2xl bg-white p-4 text-sm font-semibold leading-6 text-[#064d74]">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" />
+                  <HugeIcon name="security-check" className="mt-0.5 text-xl" />
                   <span>Acesso liberado após confirmação do pagamento.</span>
                 </div>
               </div>
@@ -1161,7 +1140,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                   {proPromotionalFeatures.map((feature) => (
                     <div key={feature} className="flex items-center gap-2 text-sm font-semibold text-[#102a43]">
                       <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d6e6f2] text-[#064d74]">
-                        <Check className="h-3.5 w-3.5" />
+                        <HugeIcon name="tick-02" className="text-sm" />
                       </span>
                       {feature}
                     </div>
@@ -1193,7 +1172,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
 
             {submitError && (
               <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold leading-6 text-red-700">
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+                <HugeIcon name="alert-circle" className="mt-0.5 text-xl" />
                 <span>{submitError}</span>
               </div>
             )}
@@ -1208,7 +1187,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                 disabled={isSubmitting}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d6e6f2] px-6 py-3.5 text-sm font-semibold text-[#5c6b84] transition-all hover:bg-[#f8fafc] disabled:opacity-60"
               >
-                <ChevronLeft className="h-4 w-4" /> Voltar
+                <HugeIcon name="arrow-left-02" className="text-base" /> Voltar
               </button>
               <button
                 type="button"
@@ -1218,11 +1197,11 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Gerando Pix...
+                    <HugeIcon name="loading-03" className="animate-spin text-base" /> Gerando Pix...
                   </>
                 ) : (
                   <>
-                    Gerar Pix de R$ 2,99 <ArrowRight className="h-4 w-4" />
+                    Gerar Pix de R$ 2,99 <HugeIcon name="arrow-right-02" className="text-base" />
                   </>
                 )}
               </button>
@@ -1236,7 +1215,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="rounded-2xl border border-[#d6e6f2] bg-[#f8fafc] p-5">
                 <div className="flex items-center gap-3">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#e8f2fa] text-[#064d74]">
-                    <Clock className="h-6 w-6" />
+                    <HugeIcon name="clock-01" className="text-2xl" />
                   </span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#8fa7bb]">PRO Promocional</p>
@@ -1257,7 +1236,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
 
                 {pixExpiration && (
                   <div className={`mt-5 flex items-start gap-3 rounded-2xl p-4 text-sm font-semibold leading-6 ${pixExpired ? "border border-red-200 bg-red-50 text-red-700" : "bg-[#e8f2fa] text-[#064d74]"}`}>
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0" />
+                    <HugeIcon name="clock-01" className="mt-0.5 text-xl" />
                     <span>{pixExpired ? "Este Pix expirou. Gere uma nova cobrança para continuar." : `Pix válido até ${pixExpiration}.`}</span>
                   </div>
                 )}
@@ -1272,7 +1251,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
               <div className="rounded-2xl border border-[#d6e6f2] bg-white p-5">
                 <div className="flex items-center gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e8f2fa] text-[#064d74]">
-                    <QrCode className="h-5 w-5" />
+                    <HugeIcon name="qr-code" className="text-xl" />
                   </span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#8fa7bb]">Pagamento</p>
@@ -1300,7 +1279,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                       onClick={handleCopyPix}
                       className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#064d74] px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(6,77,116,0.2)] transition-all hover:bg-[#03334e]"
                     >
-                      <Copy className="h-4 w-4" />
+                      <HugeIcon name="copy-01" className="text-base" />
                       Copiar código Pix
                     </button>
                     {pixCopyFeedback && (
@@ -1311,7 +1290,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                   </div>
                 ) : (
                   <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-[#f59e0b]/30 bg-[#fffbeb] p-4 text-sm font-semibold leading-6 text-[#92400e]">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+                    <HugeIcon name="alert-circle" className="mt-0.5 text-xl" />
                     <span>O backend não retornou um código Pix copiável. Tente gerar uma nova cobrança.</span>
                   </div>
                 )}
@@ -1330,7 +1309,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                       disabled={isSubmitting}
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#064d74] px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(6,77,116,0.2)] transition-all hover:bg-[#03334e] disabled:opacity-60"
                     >
-                      {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                      <HugeIcon name={isSubmitting ? "loading-03" : "refresh"} className={`text-base ${isSubmitting ? "animate-spin" : ""}`} />
                       Gerar nova cobrança
                     </button>
                   )}
@@ -1340,7 +1319,7 @@ export function ProPromotionalSignupModal({ isOpen, onClose }: ProPromotionalSig
                       href={professionalAppUrl}
                       className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d6e6f2] px-5 py-3 text-sm font-semibold text-[#064d74] transition-all hover:bg-[#f8fafc]"
                     >
-                      Já paguei, acessar painel <ArrowRight className="h-4 w-4" />
+                      Já paguei, acessar painel <HugeIcon name="arrow-right-02" className="text-base" />
                     </a>
                   )}
 

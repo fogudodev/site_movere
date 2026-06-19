@@ -1,29 +1,13 @@
 ﻿import { useState, useEffect, type ReactNode } from "react";
-import {
-  Activity,
-  ArrowRight,
-  BarChart3,
-  Check,
-  ClipboardList,
-  Dumbbell,
-  Menu,
-  Rocket,
-  ShieldCheck,
-  Star,
-  Trophy,
-  X,
-  Palette,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { ProPromotionalSignupModal } from "./components/ProPromotionalSignupModal";
+import { HugeIcon } from "./components/HugeIcon";
 import { getProfessionalAppUrl } from "./services/proPromotionalSignup";
 
 type CardItem = {
   title: string;
   text: string;
-  icon: LucideIcon;
+  icon: string;
 };
 
 const navItems = [
@@ -37,17 +21,17 @@ const featureCards: CardItem[] = [
   {
     title: "Painel profissional",
     text: "Controle a rotina, a receita, alunos em atraso e entregas importantes em tempo real.",
-    icon: ShieldCheck,
+    icon: "security-check",
   },
   {
     title: "App do aluno",
     text: "Uma área simples para treino, evolução, check-ins e acompanhamento de metas.",
-    icon: Activity,
+    icon: "activity-01",
   },
   {
     title: "Fluxos automatizados",
     text: "Base preparada para anamnese, pagamentos, avisos e futuras integrações.",
-    icon: Rocket,
+    icon: "rocket-01",
   },
 ];
 
@@ -170,7 +154,7 @@ function Navbar({ onOpenPromotional }: { onOpenPromotional: () => void }) {
           onClick={() => setIsOpen((value) => !value)}
           className="grid h-11 w-11 place-items-center rounded-xl border border-[#d6e6f2] bg-[#e8f2fa] text-[#03334e] md:hidden"
         >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <HugeIcon name={isOpen ? "cancel-01" : "menu-01"} className="text-xl" />
         </button>
       </div>
 
@@ -232,6 +216,8 @@ function LightHeroMockup() {
       stat: "5 blocos",
       tilt: "lg:-rotate-[8deg] lg:translate-y-10",
       bars: [72, 45, 86],
+      imageSrc: "/site-assets/hero-phone-branding.jpg",
+      imageAlt: "App MOVERE com branding profissional",
     },
     {
       title: "Progresso",
@@ -239,6 +225,8 @@ function LightHeroMockup() {
       stat: "Visível",
       tilt: "lg:z-20 lg:scale-110",
       bars: [48, 70, 92],
+      imageSrc: "/site-assets/hero-phone-dashboard.png",
+      imageAlt: "Dashboard profissional MOVERE no app",
     },
     {
       title: "Painel do Treinador",
@@ -246,6 +234,8 @@ function LightHeroMockup() {
       stat: "R$ 4.528",
       tilt: "lg:rotate-[8deg] lg:translate-y-10",
       bars: [58, 78, 66],
+      imageSrc: "/site-assets/hero-phone-workouts.png",
+      imageAlt: "Tela de treinos MOVERE no app",
     },
   ];
 
@@ -283,25 +273,11 @@ function LightHeroMockup() {
         {phones.map((phone) => (
           <div key={phone.title} className={`mx-auto w-[230px] rounded-[2.2rem] border-[8px] border-[#20242c] bg-[#20242c] shadow-[0_28px_65px_rgba(25,45,86,0.25)] transition ${phone.tilt}`}>
             <div className="overflow-hidden rounded-[1.55rem] bg-white">
-              {phone.title === "Treinos" ? (
-                <img
-                  src="/app-screen-1.jpg"
-                  alt="Movere App Treinos"
-                  className="w-full h-auto block object-cover"
-                />
-              ) : phone.title === "Progresso" ? (
-                <img
-                  src="/app-screen-2.jpg"
-                  alt="Movere App Progresso"
-                  className="w-full h-auto block object-cover"
-                />
-              ) : (
-                <img
-                  src="/app-screen-3.png"
-                  alt="Movere App Pagamentos"
-                  className="w-full h-auto block object-cover"
-                />
-              )}
+              <img
+                src={phone.imageSrc}
+                alt={phone.imageAlt}
+                className="block h-auto w-full object-cover"
+              />
             </div>
 
             <p className="mt-4 text-center text-sm font-semibold text-[#102a43]">{phone.title}</p>
@@ -348,11 +324,11 @@ function Hero({ onOpenPromotional }: { onOpenPromotional: () => void }) {
 
 function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void }) {
   const serviceTiles = [
-    { label: "Acompanhar treinos", icon: ClipboardList, tone: "bg-[#d6e6f2] text-[#03334e]" },
-    { label: "Feedbacks", icon: Activity, tone: "bg-[#e8f2fa] text-[#064d74]" },
-    { label: "Progresso", icon: BarChart3, tone: "bg-[#b3d4ec] text-[#03334e]" },
-    { label: "Pagamentos", icon: Check, tone: "bg-[#f2f7fa] text-[#064d74]" },
-    { label: "Biblioteca", icon: Dumbbell, tone: "bg-[#d6e6f2] text-[#064d74]" },
+    { label: "Acompanhar treinos", icon: "clipboard", tone: "bg-[#d6e6f2] text-[#03334e]" },
+    { label: "Feedbacks", icon: "activity-01", tone: "bg-[#e8f2fa] text-[#064d74]" },
+    { label: "Progresso", icon: "chart-line-data-01", tone: "bg-[#b3d4ec] text-[#03334e]" },
+    { label: "Pagamentos", icon: "wallet-03", tone: "bg-[#f2f7fa] text-[#064d74]" },
+    { label: "Biblioteca", icon: "dumbbell-01", tone: "bg-[#d6e6f2] text-[#064d74]" },
   ];
 
   return (
@@ -378,7 +354,7 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
                 <div className="bg-[linear-gradient(135deg,#03334e,#064d74)] px-4 pb-5 pt-4 text-white">
                   <div className="mb-4 flex items-center justify-between text-[10px]">
                     <span>16:45</span>
-                    <Activity className="h-3.5 w-3.5" />
+                    <HugeIcon name="activity-01" className="text-sm" />
                   </div>
                   <p className="text-xs font-normal">Painel</p>
                 </div>
@@ -401,7 +377,7 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
                   {["Treino enviado", "Pagamento registrado", "Feedback pendente"].map((item) => (
                     <div key={item} className="flex items-center justify-between rounded-lg bg-[#f4f8fc] px-3 py-2 text-[10px] text-[#4b5574]">
                       <span>{item}</span>
-                      <Check className="h-3 w-3 text-[#064d74]" />
+                      <HugeIcon name="tick-02" className="text-xs text-[#064d74]" />
                     </div>
                   ))}
                 </div>
@@ -419,7 +395,7 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
               {["Profissionalize sua entrega e ganhe tempo na rotina.", "Ofereça uma experiência premium sem perder controle operacional."].map((item) => (
                 <div key={item} className="flex gap-3 text-sm font-semibold leading-6 text-[#102a43]">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#d6e6f2] text-[#064d74]">
-                    <Check className="h-3.5 w-3.5" />
+                    <HugeIcon name="tick-02" className="text-sm" />
                   </span>
                   {item}
                 </div>
@@ -439,11 +415,10 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
         </motion.div>
         <motion.div variants={reveal} className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-5">
           {serviceTiles.map((item) => {
-            const Icon = item.icon;
             return (
               <div key={item.label} className="flex flex-col items-center text-center">
                 <span className={`grid h-16 w-16 place-items-center rounded-2xl ${item.tone}`}>
-                  <Icon className="h-7 w-7" />
+                  <HugeIcon name={item.icon} className="text-3xl" />
                 </span>
                 <p className="mt-4 max-w-[120px] text-sm font-semibold leading-5 text-[#102a43]">{item.label}</p>
               </div>
@@ -499,7 +474,7 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
 
               <div className="absolute bottom-4 right-0 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-[#102a43] shadow-[0_18px_34px_rgba(0,0,0,0.18)] z-10">
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-[#d6e6f2] text-[#064d74]">
-                  <Check className="h-5 w-5" />
+                  <HugeIcon name="tick-02" className="text-xl" />
                 </span>
                 <div>
                   <p className="text-xs font-semibold">Aluno acompanhado</p>
@@ -515,11 +490,10 @@ function ServicesSection({ onOpenPromotional }: { onOpenPromotional: () => void 
 }
 
 function Card({ card }: { card: CardItem }) {
-  const Icon = card.icon;
   return (
     <motion.article variants={reveal} className="rounded-xl border border-[var(--accent)]/16 bg-white/[0.04] p-6">
       <div className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-[var(--accent)]/12 text-[var(--accent)]">
-        <Icon className="h-6 w-6" />
+        <HugeIcon name={card.icon} className="text-2xl" />
       </div>
       <h3 className="text-xl font-normal text-white">{card.title}</h3>
       <p className="mt-4 text-sm font-normal leading-7 text-white/52">{card.text}</p>
@@ -557,7 +531,7 @@ function AboutSection() {
               ].map((item) => (
                 <div key={item} className="flex gap-3 text-sm font-semibold leading-6 text-[#102a43]">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#d6e6f2] text-[#064d74]">
-                    <Check className="h-3.5 w-3.5" />
+                    <HugeIcon name="tick-02" className="text-sm" />
                   </span>
                   {item}
                 </div>
@@ -587,7 +561,7 @@ function AboutSection() {
                   <p className="mt-1 text-2xl font-semibold text-[#102a43]">R$ 4.528</p>
                 </div>
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#d6e6f2] text-[#064d74]">
-                  <BarChart3 className="h-5 w-5" />
+                  <HugeIcon name="bar-chart" className="text-xl" />
                 </span>
               </div>
               <div className="mt-6 grid h-28 grid-cols-5 items-end gap-3">
@@ -604,7 +578,7 @@ function AboutSection() {
             <div className="absolute right-0 top-28 w-[250px] rounded-2xl bg-[#03334e] p-5 text-white shadow-[0_22px_55px_rgba(6,77,116,0.22)]">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">Retenção ativa</p>
-                <Trophy className="h-5 w-5 text-[#53b1e9]" />
+                <HugeIcon name="award-01" className="text-xl text-[#53b1e9]" />
               </div>
               <p className="mt-5 text-2xl font-semibold leading-tight">Relacionamento em dia</p>
               <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/16">
@@ -617,15 +591,14 @@ function AboutSection() {
               <p className="text-sm font-semibold text-[#102a43]">Fluxo de atendimento</p>
               <div className="mt-5 grid gap-3">
                 {[
-                  { label: "Treino publicado", icon: ClipboardList },
-                  { label: "Feedback recebido", icon: Activity },
-                  { label: "Pagamento confirmado", icon: ShieldCheck },
+                  { label: "Treino publicado", icon: "clipboard" },
+                  { label: "Feedback recebido", icon: "activity-01" },
+                  { label: "Pagamento confirmado", icon: "security-check" },
                 ].map((item) => {
-                  const ItemIcon = item.icon;
                   return (
                     <div key={item.label} className="flex items-center justify-between rounded-xl bg-[#f0f5fa] px-4 py-3 text-sm text-[#535f73]">
                       <span>{item.label}</span>
-                      <ItemIcon className="h-4 w-4 text-[#064d74]" />
+                      <HugeIcon name={item.icon} className="text-base text-[#064d74]" />
                     </div>
                   );
                 })}
@@ -643,24 +616,36 @@ function BrandingSection() {
     {
       title: "Identidade Visual Completa",
       text: "Defina seu logotipo e as cores primárias e secundárias do sistema em poucos cliques. O painel muda instantaneamente para refletir o seu branding.",
-      icon: Palette,
+      icon: "paint-board",
     },
     {
       title: "App do Aluno Exclusivo",
       text: "Seu aluno treina em um ambiente personalizado que leva apenas a sua marca. Nada de misturar o seu trabalho com plataformas genéricas.",
-      icon: Smartphone,
+      icon: "smart-phone-01",
     },
     {
       title: "Valor Percebido Elevado",
       text: "Ao entregar um sistema próprio de alta tecnologia, você se posiciona como uma autoridade e pode justificar cobranças superiores pelos seus planos.",
-      icon: ShieldCheck,
+      icon: "security-check",
     },
     {
       title: "Retenção e Orgulho do Time",
       text: "Um ambiente profissional gera engajamento e fidelidade. Seus alunos terão orgulho de fazer check-in e compartilhar a sua marca nas redes sociais.",
-      icon: Activity,
+      icon: "activity-01",
     },
   ];
+
+  const renderBrandingStatusBadge = (className = "") => (
+    <div className={`absolute z-50 flex items-center gap-2 rounded-full border border-emerald-300/25 bg-[#062f24]/90 px-3 py-2 text-[10px] font-semibold text-[#f4fafb] shadow-[0_14px_28px_rgba(0,0,0,0.36)] backdrop-blur-md sm:px-3.5 sm:text-[11px] ${className}`}>
+      <motion.span
+        aria-hidden="true"
+        animate={{ scale: [1, 1.12, 1], opacity: [1, 0.7, 1] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.72)]"
+      />
+      <span>Identidade Visual Ativa</span>
+    </div>
+  );
 
   return (
     <section id="branding" className="relative z-10 bg-[#031824] py-20 text-[#f4fafb] sm:py-24 overflow-hidden">
@@ -689,11 +674,10 @@ function BrandingSection() {
 
             <motion.div variants={reveal} className="mt-8 grid gap-6 sm:grid-cols-2">
               {brandingFeatures.map((item) => {
-                const Icon = item.icon;
                 return (
                   <div key={item.title} className="rounded-2xl border border-[#062536] bg-[#020F17]/40 p-5 backdrop-blur-sm">
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#062536] text-[#77C2EB]">
-                      <Icon className="h-5 w-5" />
+                      <HugeIcon name={item.icon} className="text-xl" />
                     </span>
                     <h3 className="mt-4 text-base font-semibold text-[#f4fafb]">{item.title}</h3>
                     <p className="mt-2 text-xs font-normal leading-5 text-[#8EA8AD]">{item.text}</p>
@@ -708,17 +692,17 @@ function BrandingSection() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#064D74] hover:bg-[#2B76A0] text-[#f4fafb] px-7 py-4 text-base font-semibold transition-all duration-200 shadow-[0_12px_24px_rgba(6,77,116,0.3)]"
               >
                 Quero minha plataforma personalizada
-                <ArrowRight className="h-5 w-5" />
+                <HugeIcon name="arrow-right-02" className="text-xl" />
               </a>
             </motion.div>
           </motion.div>
 
-          <motion.div variants={reveal} className="relative mx-auto w-full max-w-[560px]">
+          <motion.div variants={reveal} className="relative mx-auto w-full max-w-[560px] pb-16 lg:pb-20">
             {/* Ambient light glow behind the mockup */}
             <div className="absolute inset-0 bg-gradient-to-tr from-[#064D74]/30 to-[#77C2EB]/20 blur-2xl rounded-[2.5rem] opacity-70 pointer-events-none" />
 
             {/* Browser Window Mockup */}
-            <div className="relative rounded-2xl border border-[#062536] bg-[#020F17] p-2 shadow-[0_32px_64px_rgba(0,0,0,0.6)]">
+            <div className="relative z-10 rounded-2xl border border-[#062536] bg-[#020F17] p-2 shadow-[0_32px_64px_rgba(0,0,0,0.6)]">
               {/* Browser Header Bar */}
               <div className="flex items-center justify-between border-b border-[#062536]/60 px-4 pb-3 pt-2">
                 <div className="flex gap-2">
@@ -728,7 +712,7 @@ function BrandingSection() {
                 </div>
                 <div className="flex items-center gap-1.5 rounded bg-[#031824] px-4 py-1 text-[10px] text-[#8EA8AD] min-w-[200px] justify-center">
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>app.suaconsultoria.com/branding</span>
+                  <span>app.movere.pro/branding</span>
                 </div>
                 <div className="w-12" /> {/* spacer to balance controls */}
               </div>
@@ -740,23 +724,214 @@ function BrandingSection() {
                   alt="Tela de Configuração de Branding"
                   className="w-full h-auto block object-cover relative z-10 hover:scale-[1.02] transition-transform duration-500"
                 />
-                
-                {/* Floating active status badge */}
-                <div className="absolute right-4 bottom-4 z-20 flex items-center gap-2 rounded-full bg-[#064D74]/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-semibold text-[#f4fafb] shadow-lg border border-[#77C2EB]/30">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span>Identidade Visual Ativa</span>
-                </div>
+              </div>
+            </div>
+
+            <div className="absolute bottom-5 z-40 hidden w-[176px] rounded-[2rem] border-[7px] border-[#071018] bg-[#071018] shadow-[0_30px_64px_rgba(0,0,0,0.62),0_0_34px_rgba(119,194,235,0.12)] lg:-right-6 lg:block xl:-right-10">
+              {renderBrandingStatusBadge("-top-4 left-4")}
+              <div className="overflow-hidden rounded-[1.25rem] bg-[#020F17]">
+                <img
+                  src="/site-assets/hero-phone-branding.jpg"
+                  alt="App do aluno com branding profissional"
+                  className="block h-auto w-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <div className="relative z-40 mx-auto mt-5 w-[210px] rounded-[1.9rem] border-[7px] border-[#071018] bg-[#071018] shadow-[0_24px_50px_rgba(0,0,0,0.45)] sm:w-[224px] lg:hidden">
+              {renderBrandingStatusBadge("-top-3 left-3")}
+              <div className="overflow-hidden rounded-[1.25rem] bg-[#020F17]">
+                <img
+                  src="/site-assets/hero-phone-branding.jpg"
+                  alt="App do aluno com branding profissional"
+                  className="block h-auto w-full object-cover object-top"
+                />
               </div>
             </div>
 
             {/* Micro-interaction badge at bottom-left */}
             <div className="absolute -left-6 -bottom-6 z-20 hidden sm:flex items-center gap-3 rounded-2xl bg-[#020F17] border border-[#062536] p-4 text-white shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#064D74]/20 text-[#77C2EB]">
-                <Palette className="h-5 w-5" />
+                <HugeIcon name="paint-board" className="text-xl" />
               </span>
               <div>
                 <p className="text-xs font-bold text-[#f4fafb]">Visual Premium</p>
                 <p className="text-[10px] text-[#8EA8AD] mt-0.5">Escuro, moderno e discreto.</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function ComparisonSliderSection() {
+  return (
+    <section id="comparativo" className="relative z-10 bg-[#f7fbfd] py-20 text-[#102a43] sm:py-24">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+        className="mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-0"
+      >
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <motion.div variants={stagger}>
+            <motion.p variants={reveal} className="text-sm font-semibold uppercase tracking-[0.18em] text-[#0b6f6a]">
+              Comparativo visual
+            </motion.p>
+            <motion.h2 variants={reveal} className="mt-4 max-w-xl text-3xl font-semibold leading-tight text-[#102a43] sm:text-5xl">
+              Evolução com antes, depois e transição por swipe.
+            </motion.h2>
+            <motion.p variants={reveal} className="mt-6 max-w-xl text-sm font-normal leading-7 text-[#535f73]">
+              Mostre o progresso do aluno com uma comparação fácil de entender, pensada para avaliações, check-ins e entregas premium dentro da consultoria.
+            </motion.p>
+
+            <motion.div variants={reveal} className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[
+                { label: "Antes e depois", value: "visual", icon: "split" },
+                { label: "Swipe fluido", value: "comparar", icon: "layers-01" },
+                { label: "Prova de evolução", value: "compartilhar", icon: "tick-02" },
+              ].map((item) => {
+                return (
+                  <div key={item.label} className="rounded-2xl border border-[#d6e6f2] bg-white p-4 shadow-[0_14px_34px_rgba(45,76,112,0.08)]">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e1f3ef] text-[#0b6f6a]">
+                      <HugeIcon name={item.icon} className="text-xl" />
+                    </span>
+                    <p className="mt-4 text-sm font-semibold text-[#102a43]">{item.label}</p>
+                    <p className="mt-1 text-xs font-normal uppercase tracking-[0.14em] text-[#5c6b84]">{item.value}</p>
+                  </div>
+                );
+              })}
+            </motion.div>
+          </motion.div>
+
+          <motion.div variants={reveal} className="relative">
+            <img
+              src="/site-assets/comparison-slider.png"
+              alt="Comparativo de evolução antes e depois"
+              className="block h-auto w-full rounded-2xl border border-[#d6e6f2] bg-[#e8f2fa] shadow-[0_24px_70px_rgba(45,76,112,0.14)]"
+            />
+          </motion.div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function InstagramShareSection() {
+  return (
+    <section id="gerador-view" className="relative z-10 bg-[#031824] py-20 text-[#f4fafb] sm:py-24">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+        className="mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-0"
+      >
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <motion.div variants={reveal} className="relative mx-auto w-full max-w-[410px]">
+            <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-[2rem] border-[8px] border-[#071018] bg-[#071018] shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+              <img
+                src="/site-assets/instagram-share-view.png"
+                alt="Visual de treino pronto para compartilhar no Instagram"
+                className="block aspect-[9/16] w-full object-cover object-top"
+              />
+            </div>
+            <div className="absolute -right-1 top-10 hidden items-center gap-2 rounded-2xl border border-[#154258] bg-[#06131f] px-4 py-3 text-xs font-semibold text-[#f4fafb] shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:flex">
+              <HugeIcon name="instagram" className="text-base text-[#77C2EB]" />
+              Story pronto
+            </div>
+          </motion.div>
+
+          <motion.div variants={stagger}>
+            <motion.p variants={reveal} className="text-sm font-semibold uppercase tracking-[0.18em] text-[#77C2EB]">
+              Gerador de View
+            </motion.p>
+            <motion.h2 variants={reveal} className="mt-4 max-w-xl text-3xl font-semibold leading-tight text-[#f4fafb] sm:text-5xl">
+              Treino entregue com visual pronto para Instagram.
+            </motion.h2>
+            <motion.p variants={reveal} className="mt-6 max-w-xl text-sm font-normal leading-7 text-[#8EA8AD]">
+              Transforme a prescrição em uma imagem compartilhável, com duração, grupo muscular, medalhas e a identidade visual da consultoria em destaque.
+            </motion.p>
+
+            <motion.div variants={reveal} className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[
+                { title: "Marca visível", text: "O aluno compartilha a entrega levando a sua identidade junto.", icon: "paint-board" },
+                { title: "Prova social", text: "Cada treino vira um ativo de relacionamento e divulgação.", icon: "share-08" },
+                { title: "Entrega premium", text: "O visual deixa a rotina mais clara, moderna e memorável.", icon: "sparkles" },
+                { title: "Engajamento", text: "Conquistas e medalhas incentivam constância no treino.", icon: "award-01" },
+              ].map((item) => {
+                return (
+                  <div key={item.title} className="rounded-2xl border border-[#154258] bg-[#06131f] p-5">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#0c2c3c] text-[#77C2EB]">
+                      <HugeIcon name={item.icon} className="text-xl" />
+                    </span>
+                    <h3 className="mt-4 text-base font-semibold text-[#f4fafb]">{item.title}</h3>
+                    <p className="mt-2 text-xs font-normal leading-5 text-[#8EA8AD]">{item.text}</p>
+                  </div>
+                );
+              })}
+            </motion.div>
+          </motion.div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function GamifiedProgressSection() {
+  return (
+    <section id="progresso-gamificado" className="relative z-10 bg-[#f3f8f3] py-20 text-[#102a43] sm:py-24">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+        className="mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-0"
+      >
+        <div className="grid gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:items-center">
+          <motion.div variants={stagger}>
+            <motion.p variants={reveal} className="text-sm font-semibold uppercase tracking-[0.18em] text-[#3f7f36]">
+              Progresso gamificado
+            </motion.p>
+            <motion.h2 variants={reveal} className="mt-4 max-w-xl text-3xl font-semibold leading-tight text-[#102a43] sm:text-5xl">
+              XP, níveis e conquistas para manter o aluno em movimento.
+            </motion.h2>
+            <motion.p variants={reveal} className="mt-6 max-w-xl text-sm font-normal leading-7 text-[#535f73]">
+              Acompanhe consistência, marcos e recompensas em uma experiência simples para o aluno entender onde está e qual é o próximo passo.
+            </motion.p>
+
+            <motion.div variants={reveal} className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[
+                ["65", "XP atual"],
+                ["N1", "nível do aluno"],
+                ["2 dias", "sequência ativa"],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-2xl border border-[#cfe3cf] bg-white p-5 shadow-[0_16px_36px_rgba(45,76,112,0.08)]">
+                  <p className="text-2xl font-semibold leading-none text-[#3f7f36]">{value}</p>
+                  <p className="mt-2 text-xs font-normal uppercase tracking-[0.14em] text-[#5c6b84]">{label}</p>
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          <motion.div variants={reveal} className="relative mx-auto w-full max-w-[360px]">
+            <div className="overflow-hidden rounded-[2rem] border-[8px] border-[#071018] bg-[#071018] shadow-[0_30px_80px_rgba(35,55,92,0.24)]">
+              <img
+                src="/site-assets/gamified-progress.jpg"
+                alt="Tela de progresso gamificado com XP, nível e conquistas"
+                className="block h-auto w-full object-cover object-top"
+              />
+            </div>
+            <div className="absolute -left-4 bottom-12 hidden items-center gap-3 rounded-2xl border border-[#cfe3cf] bg-white px-4 py-3 text-[#102a43] shadow-[0_18px_40px_rgba(45,76,112,0.16)] sm:flex">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e1f0df] text-[#3f7f36]">
+                <HugeIcon name="award-01" className="text-xl" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold">Conquista ativa</p>
+                <p className="mt-0.5 text-[10px] text-[#5c6b84]">Progresso visível no app</p>
               </div>
             </div>
           </motion.div>
@@ -793,30 +968,28 @@ function FeaturesSection() {
                 {
                   title: "Linha do tempo do aluno",
                   text: "Treinos, feedbacks, pagamentos e marcos importantes em uma visão única.",
-                  icon: Activity,
+                  icon: "timeline",
                 },
                 {
                   title: "Alertas de retenção",
                   text: "Identifique alunos frios antes que eles deixem de responder.",
-                  icon: ShieldCheck,
+                  icon: "alert-02",
                 },
                 {
                   title: "Relatórios de evolução",
                   text: "Mostre progresso com dados simples de ler e compartilhar.",
-                  icon: BarChart3,
+                  icon: "analytics-01",
                 },
                 {
                   title: "Biblioteca inteligente",
                   text: "Organize exercícios, modelos e entregas recorrentes com menos retrabalho.",
-                  icon: Dumbbell,
+                  icon: "dumbbell-01",
                 },
               ].map((item) => {
-                const Icon = item.icon;
-
                 return (
                   <div key={item.title} className="rounded-2xl border border-[#d6e6f2] bg-[#f4f8fc] p-5">
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#d6e6f2] text-[#064d74]">
-                      <Icon className="h-5 w-5" />
+                      <HugeIcon name={item.icon} className="text-xl" />
                     </span>
                     <h3 className="mt-5 text-base font-semibold text-[#102a43]">{item.title}</h3>
                     <p className="mt-3 text-sm font-normal leading-6 text-[#535f73]">{item.text}</p>
@@ -836,7 +1009,7 @@ function FeaturesSection() {
                   <p className="mt-1 text-2xl font-semibold">24 ativos</p>
                 </div>
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#d6e6f2] text-[#064d74]">
-                  <Activity className="h-5 w-5" />
+                  <HugeIcon name="user-group" className="text-xl" />
                 </span>
               </div>
               <div className="mt-6 space-y-3">
@@ -864,7 +1037,7 @@ function FeaturesSection() {
             <div className="absolute right-0 top-36 w-[270px] rounded-2xl bg-white p-5 shadow-[0_22px_55px_rgba(45,76,112,0.14)]">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold text-[#102a43]">Progresso semanal</p>
-                <BarChart3 className="h-5 w-5 text-[#064d74]" />
+                <HugeIcon name="bar-chart" className="text-xl text-[#064d74]" />
               </div>
               <div className="mt-6 grid h-28 grid-cols-6 items-end gap-3">
                 {[38, 54, 48, 72, 86, 94].map((height, index) => (
@@ -884,7 +1057,7 @@ function FeaturesSection() {
                 {["Enviar feedback", "Revisar carga", "Confirmar renovação"].map((item) => (
                   <div key={item} className="flex items-center justify-between rounded-xl bg-[#f0f5fa] px-4 py-3 text-sm text-[#5c6b84]">
                     <span>{item}</span>
-                    <Check className="h-4 w-4 text-[#064d74]" />
+                    <HugeIcon name="tick-02" className="text-base text-[#064d74]" />
                   </div>
                 ))}
               </div>
@@ -987,7 +1160,7 @@ function PlansSection({ onOpenPromotional }: { onOpenPromotional: () => void }) 
                   <li key={feature} className="flex gap-3.5 text-sm font-normal leading-6">
                     <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${plan.highlighted ? "bg-[#53b1e9]/20 text-[#53b1e9]" : "bg-[#d6e6f2] text-[#064d74]"
                       }`}>
-                      <Check className="h-3.5 w-3.5" />
+                      <HugeIcon name="tick-02" className="text-sm" />
                     </span>
                     {feature}
                   </li>
@@ -1000,7 +1173,7 @@ function PlansSection({ onOpenPromotional }: { onOpenPromotional: () => void }) 
                 className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-200 hover:opacity-90 ${plan.highlighted ? "bg-[#d6e6f2] text-[#064d74]" : "bg-[#064d74] text-white"
                   }`}
               >
-                Começar PRO por R$ 2,99 <ArrowRight className="h-4 w-4" />
+                Começar PRO por R$ 2,99 <HugeIcon name="arrow-right-02" className="text-base" />
               </button>
             </motion.article>
           ))}
@@ -1059,9 +1232,9 @@ function Footer({ onOpenPromotional }: { onOpenPromotional: () => void }) {
             Tecnologia para consultorias fitness que querem entregar uma experiência mais organizada, premium e escalável.
           </p>
           <div className="mt-7 flex gap-3 text-[#064d74]">
-            {[Activity, Star, Trophy].map((Icon, index) => (
-              <span key={index} className="grid h-10 w-10 place-items-center rounded-full bg-[#d6e6f2]">
-                <Icon className="h-4 w-4" />
+            {["activity-01", "stars", "award-01"].map((icon) => (
+              <span key={icon} className="grid h-10 w-10 place-items-center rounded-full bg-[#d6e6f2]">
+                <HugeIcon name={icon} className="text-base" />
               </span>
             ))}
           </div>
@@ -1144,7 +1317,7 @@ function CookieConsent() {
         >
           <div className="flex items-start gap-3.5">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e8f2fa] text-[#064d74]">
-              <ShieldCheck className="h-5 w-5" />
+              <HugeIcon name="security-check" className="text-xl" />
             </span>
             <div>
               <h4 className="text-sm font-semibold text-[#102a43]">Nós valorizamos sua privacidade</h4>
@@ -1186,6 +1359,9 @@ export default function App() {
       <ServicesSection onOpenPromotional={openPromotionalSignup} />
       <AboutSection />
       <BrandingSection />
+      <ComparisonSliderSection />
+      <InstagramShareSection />
+      <GamifiedProgressSection />
       <FeaturesSection />
       <PlansSection onOpenPromotional={openPromotionalSignup} />
       <Footer onOpenPromotional={openPromotionalSignup} />
