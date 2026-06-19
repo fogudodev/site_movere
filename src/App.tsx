@@ -1,7 +1,9 @@
 ﻿import { useState, useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { ProPromotionalSignupModal } from "./components/ProPromotionalSignupModal";
+import { ConstructionPage } from "./components/ConstructionPage";
 import { HugeIcon } from "./components/HugeIcon";
+import { ProofSection } from "./components/ProofSection";
 import { getProfessionalAppUrl } from "./services/proPromotionalSignup";
 
 type CardItem = {
@@ -16,6 +18,15 @@ const navItems = [
   { label: "Novidades", href: "#novidades" },
   { label: "Planos", href: "#planos" },
 ];
+
+// Future proof section.
+// Keep disabled until real videos and screenshots are available.
+// To enable: add the assets under public/site-assets/proofs and set SHOW_PROOF_SECTION to true.
+const SHOW_PROOF_SECTION = false;
+
+// Optional launch mode.
+// Keep false so the homepage stays unchanged; /em-construcao is always available as a standalone route.
+const SHOW_CONSTRUCTION_AS_HOME = false;
 
 const featureCards: CardItem[] = [
   {
@@ -1351,6 +1362,12 @@ function CookieConsent() {
 export default function App() {
   const [isPromotionalSignupOpen, setIsPromotionalSignupOpen] = useState(false);
   const openPromotionalSignup = () => setIsPromotionalSignupOpen(true);
+  const pathname = typeof window === "undefined" ? "/" : window.location.pathname.replace(/\/+$/, "") || "/";
+  const shouldShowConstructionPage = pathname === "/em-construcao" || (SHOW_CONSTRUCTION_AS_HOME && pathname === "/");
+
+  if (shouldShowConstructionPage) {
+    return <ConstructionPage />;
+  }
 
   return (
     <main className="site-grid relative min-h-screen overflow-hidden bg-[#031824] text-white">
@@ -1362,6 +1379,7 @@ export default function App() {
       <ComparisonSliderSection />
       <InstagramShareSection />
       <GamifiedProgressSection />
+      {SHOW_PROOF_SECTION && <ProofSection />}
       <FeaturesSection />
       <PlansSection onOpenPromotional={openPromotionalSignup} />
       <Footer onOpenPromotional={openPromotionalSignup} />
